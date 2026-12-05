@@ -1,0 +1,211 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>InJourney Layover Loop</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Manrope:wght@400;600;800&display=swap">
+<style>[hidden]{display:none!important}
+/* dua kolom di layar lebar: penjelasan kiri, ponsel kanan; di ponsel aplikasi memenuhi layar */
+:root{color-scheme:dark;--bg:#07131f;--s1:#0e2236;--s2:#13304a;--line:#27486b;--fg:#eef6ff;--mut:#9ab2cc;--cy:#3ee0d0;--am:#ffc04d;--pk:#ff8fb1;--ink:#07131f;--good:#6be38a;--bad:#ff7d6e}
+html,body{height:100%}
+body{background:radial-gradient(80% 50% at 50% 0,#123552,var(--bg)) var(--bg);color:var(--fg);font:14px/1.5 Manrope,system-ui,sans-serif}
+h1,h2,h3,.big{font-family:Sora,system-ui,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:6px 0}.mut{color:var(--mut);font-size:12px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:48px;max-width:1040px;margin:auto;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));align-items:start}
+.intro{position:sticky;top:24px}.intro h1{font-size:clamp(34px,5vw,56px);font-weight:800;margin:10px 0}
+.eyebrow{font:800 11px Sora,sans-serif;letter-spacing:.14em;color:var(--cy);margin:0}
+.lead{font-size:17px;max-width:34ch}
+.flow{margin:18px 0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:f}
+.flow li{counter-increment:f;display:flex;gap:10px;align-items:center}
+.flow li:before{content:counter(f);flex:none;width:26px;height:26px;border-radius:50%;background:var(--s2);border:1px solid var(--line);display:grid;place-items:center;font:800 12px Sora,sans-serif;color:var(--am)}
+.phone{position:relative;width:420px;height:820px;border-radius:38px;border:8px solid #1a3550;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 80px #000a;position:sticky;top:24px}
+.scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.pad{padding:14px max(16px,env(safe-area-inset-left,0px)) 24px}
+@media (max-width:900px){.stage{display:block;padding:0}.intro{display:none}.phone{width:100%;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));border:0;border-radius:0;box-shadow:none}}
+button,input,select{font:inherit}
+button{cursor:pointer;color:var(--fg);background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:9px 13px;font-weight:700}
+.go{width:100%;background:var(--cy);border-color:var(--cy);color:var(--ink);font-weight:800;padding:13px;margin-top:10px}
+.alt{background:transparent;color:var(--cy)}.sm{padding:6px 10px;font-size:12px}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+label{display:block;font-weight:700;font-size:12px;margin-top:12px;color:var(--mut)}
+select,input{box-sizing:border-box;width:100%;margin-top:4px;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--s1);color:var(--fg)}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:10px;min-width:0}
+.card h3{font-size:16px;margin-bottom:6px}
+.row{display:flex;gap:10px;align-items:center;min-width:0}.row>div{min-width:0}.sp{justify-content:space-between}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.chips button{flex:none;padding:6px 11px;font-size:12px;border-radius:99px}
+.chips button[aria-pressed=true]{background:var(--cy);color:var(--ink);border-color:var(--cy)}
+.pill{display:inline-block;font:700 11px Manrope,sans-serif;border-radius:99px;padding:2px 9px;background:#ffffff14;margin:2px 4px 2px 0}
+.good{color:var(--good)}.mid{color:var(--am)}.hot{color:var(--bad)}
+.big{font-size:40px;font-weight:800;color:var(--am);font-variant-numeric:tabular-nums}
+.pass{background:#f3f8fb;color:var(--ink);border:0}.pass .mut{color:#4a6073}.pass .big{color:#0a6a73}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:8px 0}.kv dd{margin:0;text-align:right;font-weight:700}.kv dt{color:var(--mut)}
+.bar{height:8px;border-radius:9px;background:var(--line);margin:4px 0 10px}.bar i{display:block;height:100%;border-radius:9px}
+.ico{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center}.ico svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tl{list-style:none;padding:0;margin:6px 0}.tl li{display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--line)}.tl b{width:56px;flex:none}.tl .done{color:var(--mut);text-decoration:line-through}
+.tabs{flex:none;display:grid;grid-template-columns:repeat(4,1fr);background:#06101a;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs button{background:none;border:0;border-radius:0;color:var(--mut);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px}
+.tabs button[aria-current=true]{color:var(--cy)}.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sheet{position:absolute;inset:0;z-index:30;background:#000b;display:flex;align-items:flex-end}
+.sheet>div{width:100%;max-height:90%;overflow:auto;background:var(--s1);border-radius:24px 24px 0 0;padding:14px max(16px,env(safe-area-inset-left,0px)) calc(18px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+#toast{position:absolute;left:10px;right:10px;top:10px;z-index:40;pointer-events:none}
+#toast div{background:var(--am);color:var(--ink);font-weight:800;border-radius:14px;padding:10px 14px;margin-bottom:6px;box-shadow:0 8px 24px #0009;animation:drop .3s ease-out}
+@keyframes drop{from{transform:translateY(-14px)}}
+.call{background:var(--bad);color:var(--ink);border-radius:16px;padding:12px 14px;font-weight:800;margin-bottom:10px;animation:pulse 1.2s ease-in-out infinite alternate}
+@keyframes pulse{to{box-shadow:0 0 0 6px #ff7d6e44}}
+.hero{position:relative;height:210px;overflow:hidden;background:linear-gradient(#0b1b3a,#3b3f78 58%,#e9826a 86%,#ffc77a)}
+.ly{position:absolute;left:0;right:0;pointer-events:none}.ly svg{display:block;width:100%}
+.hero .t{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:14px;right:16px;z-index:2}.hero h1{font-size:30px;font-weight:800}
+.map svg{display:block;width:100%;height:auto}.leg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px}
+#cam svg{display:block;width:100%;border-radius:12px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<div class="stage">
+<aside class="intro">
+ <p class="eyebrow">KOMPETISI INOVASI INJOURNEY GROUP</p>
+ <h1>InJourney<br>Layover Loop</h1>
+ <p class="lead">Setiap menit tunggu jadi peluang. Satu aplikasi dari check-in sampai call boarding.</p>
+ <ol class="flow"><li>Pilih bandara dan maskapai</li><li>Petunjuk counter dan kepadatan antrean</li><li>Selesai check-in, gate dan parkir pesawat muncul</li><li>Peta semua layanan terpadu di bandara</li><li>Pesan dan bayar digital</li><li>Ambil dengan scan QR, tanpa antre</li><li>Pengingat 240 menit sampai call boarding</li><li>Dashboard evaluasi untuk pengelola</li></ol>
+ <p class="mut">Prototipe proposal, bukan layanan resmi InJourney. Data penerbangan, denah, kamera, gerai, dan harga adalah contoh.</p>
+</aside>
+<div class="phone" id="phone"><div class="scroll" id="scroll"><div id="screen"></div></div><nav class="tabs" id="tabs" hidden></nav><div id="toast" role="status"></div><div class="sheet" id="sheet" hidden></div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+const A='Soekarno-Hatta:Jakarta|Halim Perdanakusuma:Jakarta|Kualanamu:Medan|Supadio:Pontianak|Minangkabau:Padang|Sultan Mahmud Badaruddin II:Palembang|Sultan Syarif Kasim II:Pekanbaru|Husein Sastranegara:Bandung|Sultan Iskandar Muda:Banda Aceh|Raja Haji Fisabilillah:Tanjungpinang|Sultan Thaha:Jambi|Depati Amir:Pangkal Pinang|Silangit:Tapanuli Utara|Kertajati:Majalengka|Banyuwangi:Banyuwangi|Tjilik Riwut:Palangkaraya|Radin Inten II:Lampung|H.A.S. Hanandjoeddin:Tanjung Pandan|Fatmawati Soekarno:Bengkulu|Jenderal Besar Soedirman:Purbalingga|I Gusti Ngurah Rai:Denpasar|Juanda:Surabaya|Sultan Hasanuddin:Makassar|Sultan Aji Muhammad Sulaiman Sepinggan:Balikpapan|Frans Kaisiepo:Biak|Sam Ratulangi:Manado|Syamsudin Noor:Banjarmasin|Jenderal Ahmad Yani:Semarang|Adi Sutjipto:Yogyakarta|Adi Soemarmo:Surakarta|Internasional Lombok:Lombok Tengah|Pattimura:Ambon|El Tari:Kupang|Internasional Yogyakarta:Kulon Progo|Sentani:Jayapura|Hang Nadim:Batam|Dhoho:Kediri'.split('|').map((s,i)=>{const[n,c]=s.split(':');return{n:n,c:c,i:String(i+1).padStart(2,'0')}});
+const LOC=[[1,'Kerak telor','Dodol Betawi'],[1,'Soto Betawi','Bir pletok'],[0,'Soto Medan','Bika Ambon'],[3,'Chai kue','Olahan lidah buaya'],[0,'Nasi Padang','Keripik balado'],[0,'Pempek','Kerupuk kemplang'],[0,'Gulai ikan patin','Bolu kemojo'],[1,'Mie kocok','Peuyeum'],[0,'Mie Aceh','Kopi Gayo'],[0,'Gonggong','Otak-otak'],[0,'Tempoyak','Batik Jambi'],[0,'Lempah kuning','Getas ikan'],[0,'Arsik','Kain ulos'],[1,'Nasi lengko','Kecap Majalengka'],[1,'Rujak soto','Kue bagiak'],[3,'Juhu umbut rotan','Anyaman rotan'],[0,'Seruit','Keripik pisang'],[0,'Gangan','Kopi Manggar'],[0,'Pendap','Kue bay tat'],[1,'Soto Sokaraja','Getuk goreng'],[2,'Ayam betutu','Pie susu'],[1,'Rawon','Lapis Surabaya'],[4,'Coto Makassar','Otak-otak Makassar'],[3,'Kepiting Kenari','Amplang'],[5,'Ikan bakar','Kerajinan Biak'],[4,'Tinutuan','Klappertaart'],[3,'Soto Banjar','Kain sasirangan'],[1,'Lumpia','Bandeng presto'],[1,'Gudeg','Bakpia'],[1,'Nasi liwet','Serabi Solo'],[2,'Ayam taliwang','Mutiara Lombok'],[5,'Ikan kuah kuning','Minyak kayu putih'],[2,"Daging se'i",'Tenun ikat'],[1,'Gudeg','Geblek'],[5,'Papeda','Noken'],[0,'Sup ikan','Kek pisang'],[1,'Nasi pecel','Tahu takwa']];
+const REG=[{n:'Sumatra',bg:'#f6ecdd',ac:'#b4531f'},{n:'Jawa',bg:'#e8f1ee',ac:'#00796b'},{n:'Bali dan Nusa Tenggara',bg:'#fdeee6',ac:'#b03a6a'},{n:'Kalimantan',bg:'#e7f2e1',ac:'#3d7a2a'},{n:'Sulawesi',bg:'#e5eef8',ac:'#2457a6'},{n:'Maluku dan Papua',bg:'#efe9f7',ac:'#6a3fa0'}];
+const AIR=[['Garuda Indonesia','GA'],['Citilink','QG'],['Lion Air','JT'],['Batik Air','ID'],['Super Air Jet','IU'],['Pelita Air','IP'],['TransNusa','8B'],['Wings Air','IW'],['AirAsia Indonesia','QZ']];
+const CAT={CHK:{n:'CHECK-IN',c:'#c8b6ff'},GATE:{n:'GATE',c:'#8fd3ff'},FOOD:{n:'FOOD & DRINK',c:'#ffc04d'},SHOP:{n:'SHOP LOCAL',c:'#ff8fb1'},REST:{n:'REST & LOUNGE',c:'#a9a2ff'},HOTEL:{n:'HOTEL & STAY',c:'#7fd3ff'},EXP:{n:'PENGALAMAN',c:'#7be0a8'},FAC:{n:'FASILITAS',c:'#b9c9d8'}};
+const ENT={CHK:'Maskapai dan bandara',GATE:'InJourney Airports',FOOD:'Mitra F&B',SHOP:'InJourney Retail dan UMKM',REST:'InJourney Hospitality',HOTEL:'InJourney Hospitality',EXP:'Destination Management',FAC:'InJourney Airports'};
+const IC={chk:'M5 8h14v12H5zM9 8V4h6v4M9 14h6',gate:'M12 3l2 7 7 3v2l-7-1-1 5 2 2H9l2-2-1-5-7 1v-2l7-3z',food:'M7 3v7a2 2 0 0 0 4 0V3M9 3v18M17 21V3c-3 2-3 8 0 10',cup:'M5 9h11v6a5 5 0 0 1-11 0zM16 10h2a2 2 0 0 1 0 5h-2M8 3v3M12 3v3',shop:'M5 8h14l-1 13H6zM9 8a3 3 0 0 1 6 0',lounge:'M4 12V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4M3 12h18v5H3zM6 17v2M18 17v2',hotel:'M3 20V6M3 16h18v4M3 11h18v5M7 11V9h5v2',tour:'M12 3l2.5 6 6.5.5-5 4 1.5 6.5L12 16.5 6.5 20 8 13.5l-5-4 6.5-.5z',wc:'M12 4c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z',mus:'M5 21v-9c0-4 7-8 7-8s7 4 7 8v9zM10 21v-5a2 2 0 0 1 4 0v5',bolt:'M13 3L5 14h6l-1 7 8-11h-6z'};
+const DEF={checkin:{cat:'CHK',ic:'chk',desc:'Counter check-in maskapai Anda.'},gate:{cat:'GATE',ic:'gate',desc:'Ruang tunggu dan pintu boarding.'},
+food1:{cat:'FOOD',ic:'food',price:85000,need:30,desc:'Hidangan khas daerah, siap saat Anda tiba.'},food2:{cat:'FOOD',ic:'cup',price:45000,need:15,desc:'Kopi dan roti untuk dibawa ke gate.'},
+shop:{cat:'SHOP',ic:'shop',price:150000,need:20,desc:'Oleh-oleh khas daerah, dikemas untuk kabin.'},local:{cat:'SHOP',ic:'shop',price:95000,need:20,desc:'Produk UMKM pilihan dari mitra kurasi.'},
+lounge:{cat:'REST',ic:'lounge',price:250000,need:90,desc:'Ruang istirahat dengan kursi dan colokan.'},hotel:{cat:'HOTEL',ic:'hotel',price:350000,need:180,desc:'Kamar transit per jam untuk jeda panjang.'},
+tour:{cat:'EXP',ic:'tour',price:125000,need:45,desc:'Pengalaman budaya singkat di area bandara.'},
+toilet:{cat:'FAC',ic:'wc',desc:'Fasilitas umum bandara.'},musala:{cat:'FAC',ic:'mus',desc:'Tempat ibadah. Tidak perlu dipesan.'},charge:{cat:'FAC',ic:'bolt',desc:'Stasiun isi daya perangkat.'}};
+const ZONES=['Antrean counter','Bag drop','Kiosk check-in mandiri'];
+const REM=[[240,'4 jam lagi. Waktu santai, nikmati layanan bandara.'],[180,'3 jam lagi. Pas untuk makan atau belanja oleh-oleh.'],[120,'2 jam lagi. Pesan lounge atau makanan sekarang agar siap tanpa antre.'],[90,'90 menit lagi. Pastikan check-in selesai dan cek lokasi gate.'],[60,'1 jam lagi. Mulai menuju {g}, {t}.'],[45,'45 menit lagi. Check-in umumnya sudah ditutup. Menuju gate.'],[30,'30 menit lagi. Boarding segera dimulai di {g}.'],[15,'15 menit lagi. Gate segera ditutup.']];
+const LARGE=[0,2,20,21,22,23,33],SMALL=[9,11,12,13,14,15,17,18,19,24,31,36];
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0'),rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const S={step:'onb',ap:0,term:3,al:0,fl:'GA 123',std:'',stdAt:0,checked:false,tab:'trip',cat:'ALL',sel:null,here:'masuk',orders:[],offset:0,fired:{},called:false,shift:0,sheet:null,pay:'QRIS',layout:null};
+const now=()=>Date.now()+S.offset;
+const toSTD=()=>Math.floor((S.stdAt-now())/6e4);
+const hm=ms=>{const d=new Date(ms);return pad(d.getHours())+':'+pad(d.getMinutes())};
+const sizeOf=(i,t)=>i===0?(t===1?'m':'l'):LARGE.includes(i)?'l':SMALL.includes(i)?'s':'m';
+function build(){
+ const i=S.ap,seed=i*7+(i===0?S.term*13:0)+3,R=rng(seed),size=sizeOf(i,S.term),cols=size==='l'?3:2,rows=size==='s'?3:4,fx=seed%2===1,fy=(seed>>1)%2===1;
+ const FX=x=>fx?360-x:x,FY=y=>fy?600-y:y,xs=cols===3?[55,180,305]:[75,285],ys=rows===3?[110,260,410]:[110,210,310,410];
+ const slots=[];for(let r=rows-1;r>=0;r--)for(let c=0;c<cols;c++)slots.push({x:xs[c],y:ys[r],cx:cols===3?(c===0?117:c===2?243:((r+i)%2?117:243)):180,row:rows-1-r});
+ const order={s:['checkin','gate','food1','shop','toilet','lounge'],m:['checkin','gate','food1','shop','toilet','lounge','local','musala'],l:['checkin','gate','food1','shop','toilet','lounge','local','musala','hotel','food2','charge','tour']}[size];
+ const first=slots.filter(s=>s.row===0),last=slots.filter(s=>s.row===rows-1),pick=(a)=>a.splice(Math.floor(R()*a.length),1)[0];
+ const sc=pick(first),sg=pick(last),rest=slots.filter(s=>s!==sc&&s!==sg);for(let k=rest.length-1;k>0;k--){const j=Math.floor(R()*(k+1));[rest[k],rest[j]]=[rest[j],rest[k]]}
+ const G=1+(seed*3+S.al*2+S.shift)%12,stand='RSTA'[seed%4]+(10+(seed*7+S.al*3+S.shift*5)%30),L=LOC[i];
+ const names={checkin:'Check-in '+AIR[S.al][0].split(' ')[0],gate:'Gate '+G,food1:L[1],food2:'Kopi dan roti',shop:L[2],local:'UMKM pilihan',toilet:'Toilet',lounge:'Lounge',musala:'Musala',hotel:'Hotel transit',charge:'Isi daya',tour:'Kelas budaya'};
+ const svc={};order.forEach(k=>{const s=k==='checkin'?sc:k==='gate'?sg:rest.shift();svc[k]={key:k,...DEF[k],name:names[k],x:FX(s.x),y:FY(s.y),cx:FX(s.cx)}});
+ const n=1+(seed*3+S.al*5)%16,row='ABCD'[(seed+S.al)%4];
+ S.layout={svc,reg:REG[L[0]],size,cols,fx,fy,shape:seed%4,hall:FY(490),entry:{x:FX(180),y:FY(545),cx:FX(180)},top:FY(70),corr:(cols===3?[117,243]:[180]).map(FX),gate:'Gate '+G,stand,counter:row+pad(n)+' sampai '+row+pad(n+5),term:i===0?'Terminal '+S.term:'Terminal utama'};
+}
+function route(a,b){const L=S.layout,p=[[a.x,a.y],[a.cx,a.y]];if(a.cx!==b.cx)p.push([a.cx,L.hall],[b.cx,L.hall]);p.push([b.cx,b.y],[b.x,b.y]);return p.filter((q,i)=>!i||q[0]!==p[i-1][0]||q[1]!==p[i-1][1])}
+const plen=p=>p.slice(1).reduce((s,q,i)=>s+Math.hypot(q[0]-p[i][0],q[1]-p[i][1]),0);
+const here=()=>S.here==='masuk'?S.layout.entry:S.layout.svc[S.here];
+const walk=s=>{const m=Math.round(plen(route(here(),s))*.8);return{m,min:Math.max(1,Math.ceil(m/70))}};
+const free=()=>toSTD()-30;
+const fits=s=>s.need<=free()-walk(s).min;
+const lvl=k=>Math.max(6,Math.min(97,Math.round(45+28*Math.sin(now()/12e5+k*2.1+S.ap)+14*Math.sin(now()/5e5+k+S.al))));
+const tag=v=>v<35?['Lengang','good']:v<65?['Sedang','mid']:['Ramai','hot'];
+const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
+
+function outline(){const sh=S.layout.shape,f='fill="#fff" fill-opacity=".6"';
+ const d=['M40 62H320Q346 62 346 88V536Q346 562 320 562H40Q14 562 14 536V88Q14 62 40 62Z','M14 62H270L346 138V562H14Z','M14 62H130V100H230V62H346V562H14Z','M40 62H320V380H346V562H14V380H40Z'][sh];
+ const plane=x=>`<path transform="translate(${x-12},30) scale(.9)" d="${IC.gate}" fill="none" stroke="#12303c" stroke-width="1.4" stroke-opacity=".5"/>`;
+ return `<path d="${d}" ${f}/>${plane(70)}${plane(180)}${plane(290)}`}
+const wrap=t=>{const w=t.split(' '),a=[''];w.forEach(x=>{const l=a[a.length-1];if((l+' '+x).trim().length>13&&l)a.push(x);else a[a.length-1]=(l+' '+x).trim()});return a.slice(0,2)};
+function mapSvg(){
+ const L=S.layout,R=L.reg,svc=L.svc,sel=S.sel&&svc[S.sel],h0=here();let h=`<svg viewBox="0 0 360 600" style="background:${R.bg};border-radius:16px" role="img" aria-label="Denah ilustrasi ${esc(A[S.ap].n)}">`;
+ h+=`<g transform="translate(${L.fx?360:0},${L.fy?600:0}) scale(${L.fx?-1:1},${L.fy?-1:1})">${outline()}</g>`;
+ const cs=L.corr,lo=Math.min(...cs),hi=Math.max(...cs);
+ h+=`<path d="${cs.map(x=>`M${x} ${L.top}V${L.hall}`).join('')}M${lo} ${L.hall}H${hi}M${L.entry.x} ${L.hall}V${L.entry.y}${cs.length>1?`M${lo} ${L.top}H${hi}`:''}" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>`;
+ if(sel){const p=route(h0,sel).map(q=>q.join(',')).join(' ');h+=`<polyline points="${p}" fill="none" stroke="${R.ac}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${p}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 9"/>`}
+ Object.values(svc).forEach(s=>{const c=CAT[s.cat].c,dim=S.cat!=='ALL'&&s.cat!==S.cat&&S.sel!==s.key,on=S.sel===s.key,lines=wrap(s.name);
+  h+=`<g data-act="sel" data-k="${s.key}" tabindex="0" role="button" aria-label="${esc(s.name)}" style="cursor:pointer;opacity:${dim?.28:1}"><rect x="${s.x-42}" y="${s.y-36}" width="84" height="72" rx="14" fill="#fff" stroke="${on?'#12303c':c}" stroke-width="${on?3.5:2}"/><circle cx="${s.x}" cy="${s.y-15}" r="13" fill="${c}"/><g transform="translate(${s.x-9},${s.y-24}) scale(.75)"><path d="${IC[s.ic]}" fill="none" stroke="#12303c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>${lines.map((t,i)=>`<text x="${s.x}" y="${s.y+10+i*12}" text-anchor="middle" font-size="10" font-weight="800" fill="#12303c">${esc(t)}</text>`).join('')}${s.price?`<circle cx="${s.x+34}" cy="${s.y-28}" r="5" fill="#16a05a"/>`:''}${s.key==='checkin'?`<circle cx="${s.x+34}" cy="${s.y-28}" r="6" fill="${{good:'#16a05a',mid:'#e0a000',hot:'#d8452f'}[tag(lvl(0))[1]]}"/>`:''}</g>`});
+ const g=svc.gate;h+=`<text x="${g.x}" y="${L.fy?582:24}" text-anchor="middle" font-size="11" font-weight="800" fill="#12303c">Parkir pesawat ${esc(L.stand)}</text>`;
+ h+=`<g transform="translate(${h0.x},${h0.y})"><circle r="14" fill="#fff" stroke="#0b6fd6" stroke-width="3"/><circle r="6" fill="#0b6fd6"/></g><text x="${h0.x}" y="${h0.y+28}" text-anchor="middle" font-size="10" font-weight="800" fill="#0b6fd6">Anda di sini</text></svg>`;return h}
+function camSvg(){const v=lvl(0),r=rng(Math.floor(now()/4000)+S.al*31+S.ap),n=Math.round(v/100*28)+2;let d='';for(let i=0;i<n;i++)d+=`<circle cx="${12+r()*216}" cy="${14+r()*54}" r="3.4" fill="#3ee0d0" fill-opacity=".85"/>`;
+ return `<svg viewBox="0 0 240 84" role="img" aria-label="Simulasi tampilan kamera"><rect width="240" height="84" fill="#05101a"/><path d="M0 74H240" stroke="#27486b"/>${d}<text x="8" y="80" font-size="8" fill="#9ab2cc">KAMERA 1 · hitung orang, tanpa wajah · simulasi</text></svg>`}
+function qr(code){try{const q=qrcode(0,'M');q.addData(code);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){const r=rng([...code].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7));let d='';for(let y=0;y<21;y++)for(let x=0;x<21;x++){const f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);if(f?(x%6<1||x%6>5||y%6<1||y%6>5||(x%6>1&&x%6<5&&y%6>1&&y%6<5)):r()>.5)d+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}return `<svg viewBox="-2 -2 25 25" fill="#000"><rect x="-2" y="-2" width="25" height="25" fill="#fff"/>${d}</svg>`}}
+function onb(){return `<div class="hero" id="hero"><div class="ly" data-s=".25" style="top:20px"><svg viewBox="0 0 420 90" preserveAspectRatio="none"><g fill="#fff" opacity=".14"><ellipse cx="80" cy="30" rx="70" ry="12"/><ellipse cx="300" cy="55" rx="90" ry="12"/></g></svg></div><div class="ly" data-s=".4" style="bottom:0"><svg viewBox="0 0 420 110" preserveAspectRatio="none"><path fill="#4a3f6e" d="M0 110V70L60 30l50 38 60-48 70 52 50-30 70 40 60-40v70z"/></svg></div><div class="ly" data-s=".1" style="bottom:0"><svg viewBox="0 0 420 70" preserveAspectRatio="none"><path fill="#081426" d="M0 70V40h120l16-16h130l16 16h138v30z"/><g fill="#ffc04d">${Array.from({length:9},(_,i)=>`<rect x="${142+i*14}" y="44" width="8" height="6"/>`).join('')}</g></svg></div><div class="t"><p class="eyebrow">LAYOVER LOOP</p><h1>Waktu tunggu jadi nilai.</h1></div></div>
+ <div class="pad"><p>Masukkan data perjalanan Anda. Semua sukarela dan hanya dipakai untuk petunjuk di aplikasi ini.</p>
+ <label for="ap">Bandara</label><select id="ap">${A.map((a,i)=>`<option value="${i}" ${i===S.ap?'selected':''}>${esc(a.n)}, ${esc(a.c)}</option>`).join('')}</select>
+ <button class="alt sm" data-act="scanap" style="margin-top:8px">Pindai QR bandara (simulasi)</button>
+ <div id="termbox" ${S.ap?'hidden':''}><label for="term">Terminal</label><select id="term">${[1,2,3].map(x=>`<option value="${x}" ${S.term===x?'selected':''}>Terminal ${x}</option>`).join('')}</select></div>
+ <label for="al">Maskapai</label><select id="al">${AIR.map((a,i)=>`<option value="${i}" ${i===S.al?'selected':''}>${a[0]}</option>`).join('')}</select>
+ <label for="fl">Nomor penerbangan</label><input id="fl" value="${esc(S.fl)}" maxlength="8" autocomplete="off">
+ <label for="std">Jam keberangkatan (STD)</label><input id="std" type="time" value="${S.std}">
+ <button class="go" data-act="start">Mulai perjalanan</button><p class="mut" id="err" role="alert"></p></div>`}
+function trip(){const L=S.layout,m=toSTD(),b=S.stdAt-30*6e4;let h=`<div class="pad">`;
+ if(S.called)h+=`<div class="call" role="alert">CALL BOARDING · ${esc(S.fl)}<br><span style="font-weight:600">Silakan menuju ${esc(L.gate)}, ${esc(L.term)}.</span></div>`;
+ h+=`<div class="card pass"><div class="row sp"><div><b>${esc(S.fl)}</b> · ${AIR[S.al][0]}<div class="mut">${esc(A[S.ap].n)} · STD ${hm(S.stdAt)}</div></div><span class="pill" style="background:#0a6a7322;color:#0a6a73">${S.checked?'Sudah check-in':'Belum check-in'}</span></div><p class="mut" style="margin-top:10px">Menuju boarding (${hm(b)}, 30 menit sebelum STD, contoh)</p><div class="big" id="cd"></div></div>`;
+ if(!S.checked){const zs=ZONES.map((z,k)=>({z,v:lvl(k+S.al*.7)})),best=zs.reduce((a,c)=>c.v<a.v?c:a),t=tag(zs[0].v);
+  h+=`<div class="card"><h3>Check-in: ${AIR[S.al][0]}</h3><div class="kv"><dt>Counter</dt><dd>${L.counter}</dd><dt>Lokasi</dt><dd>${esc(L.term)}, dekat pintu masuk</dd></div><button class="alt sm" data-act="show" data-k="checkin">Lihat di peta</button></div>
+  <div class="card"><div class="row sp"><h3>Kepadatan saat ini</h3><span class="pill ${t[1]}" id="crowdtag">${t[0]}</span></div><div id="cam">${camSvg()}</div><div id="zones">${zs.map(o=>`<p class="mut" style="margin-bottom:0">${o.z}: ${tag(o.v)[0]}, sekitar ${Math.round(o.v/100*25)} menit</p><div class="bar"><i style="width:${o.v}%;background:${{good:'#6be38a',mid:'#ffc04d',hot:'#ff7d6e'}[tag(o.v)[1]]}"></i></div>`).join('')}</div><p><b>Saran:</b> ${best.z} paling sepi sekarang.</p><p class="mut">Simulasi. Versi nyata hanya menghitung kepadatan, tanpa pengenalan wajah, dan perlu kerja sama pengelola CCTV bandara serta kepatuhan perlindungan data.</p></div><button class="go" data-act="checked">Saya sudah check-in</button>`}
+ else{h+=`<div class="card"><h3>Menuju gate Anda</h3><div class="kv"><dt>Terminal</dt><dd>${esc(L.term)}</dd><dt>Gate</dt><dd>${esc(L.gate)}</dd><dt>Parkir pesawat</dt><dd>${esc(L.stand)}</dd></div><button class="alt sm" data-act="show" data-k="gate">Rute ke gate</button></div>
+  <div class="card"><h3>Pengingat</h3><ul class="tl">${REM.map(([t,x])=>`<li class="${S.fired[t]?'done':''}"><b>${t} mnt</b><span>${esc(x.replace('{g}',L.gate).replace('{t}',L.term))}</span></li>`).join('')}</ul><p class="mut">Pengingat tampil di aplikasi saat dibuka. Notifikasi saat aplikasi tertutup butuh versi aplikasi native.</p></div>`;
+  const rec=Object.values(L.svc).filter(s=>s.price&&fits(s)).sort((a,c)=>walk(a).m-walk(c).m).slice(0,4);
+  h+=`<div class="card"><h3>Sempat Anda nikmati</h3><p class="mut">${Math.max(0,free())} menit sebelum boarding.</p>${rec.length?rec.map(s=>`<button class="row sp" style="width:100%;margin-top:6px" data-act="sel" data-k="${s.key}"><span class="row"><span class="ico" style="background:${CAT[s.cat].c}">${ico(s.ic)}</span><span style="text-align:left">${esc(s.name)}<br><span class="mut">${CAT[s.cat].n} · ${walk(s).min} mnt jalan</span></span></span><b>${rp(s.price)}</b></button>`).join(''):'<p>Waktu terlalu mepet. Langsung menuju gate.</p>'}</div>`}
+ h+=`<div class="card"><h3>Demo presentasi</h3><div class="row" style="flex-wrap:wrap"><button class="sm" data-act="fwd" data-m="15">Maju 15 mnt</button><button class="sm" data-act="fwd" data-m="60">Maju 1 jam</button><button class="sm" data-act="call">Call boarding</button><button class="sm" data-act="gatechg">Gate berubah</button><button class="sm" data-act="rst">Reset waktu</button></div></div></div>`;return h}
+function mapTab(){const L=S.layout,cats=['ALL','FOOD','SHOP','REST','HOTEL','EXP','FAC'];
+ return `<div class="pad"><h2 style="font-size:20px">${esc(A[S.ap].n)}</h2><p class="mut">${esc(L.term)} · ${L.reg.n} · denah ilustrasi, bukan denah resmi</p><div class="chips">${cats.map(c=>`<button data-act="cat" data-c="${c}" aria-pressed="${S.cat===c}">${c==='ALL'?'Semua':CAT[c].n}</button>`).join('')}</div><div class="card map" style="padding:6px">${mapSvg()}</div><div class="leg mut"><span><b class="good">●</b> bisa dipesan via Layover Loop</span><span><b style="color:#0b6fd6">●</b> posisi Anda</span></div><button class="alt sm" data-act="scanpos" style="margin-top:8px">Pindai QR di bandara (simulasi posisi)</button>
+ <div class="card"><h3>Layanan terpadu di sini</h3>${Object.values(L.svc).map(s=>`<button class="row sp" style="width:100%;margin-top:6px;opacity:${S.cat==='ALL'||s.cat===S.cat?1:.4}" data-act="sel" data-k="${s.key}"><span class="row"><span class="ico" style="background:${CAT[s.cat].c}">${ico(s.ic)}</span><span style="text-align:left">${esc(s.name)}<br><span class="mut">${CAT[s.cat].n}</span></span></span><span class="mut">${s.price?'Bisa dipesan':'Info'}</span></button>`).join('')}</div></div>`}
+function ordersTab(){const o=S.orders;return `<div class="pad"><h2 style="font-size:20px">Pesanan</h2>${o.length?o.map(x=>`<div class="card"><div class="row sp"><b>${esc(x.name)}</b><span class="pill ${x.st===1?'good':''}">${['Dipesan','Siap diambil','Selesai'][x.st]}</span></div><p class="mut">${x.id} · ${rp(x.price)} · ${esc(A[x.ap].n)}</p><button class="sm" data-act="order" data-id="${x.id}">${x.st<2?'Tampilkan QR ambil':'Lihat'}</button></div>`).join(''):'<p>Belum ada pesanan. Pilih layanan di tab Peta.</p>'}</div>`}
+function dash(){const o=S.orders,g=o.reduce((s,x)=>s+x.price,0),cat={};o.forEach(x=>cat[x.cat]=(cat[x.cat]||0)+x.price);const mx=Math.max(1,...Object.values(cat));
+ return `<div class="pad"><h2 style="font-size:20px">Dashboard evaluasi</h2><p class="mut">Dari pesanan contoh di sesi ini.</p><div class="card"><div class="kv"><dt>Transaksi</dt><dd>${o.length}</dd><dt>Selesai diambil</dt><dd>${o.filter(x=>x.st===2).length}</dd><dt>Nilai transaksi (GMV)</dt><dd>${rp(g)}</dd><dt>Komisi platform 8%</dt><dd>${rp(g*.08)}</dd><dt>Bagian merchant</dt><dd>${rp(g*.92)}</dd></div><p class="mut">Sebelum biaya variabel, biaya tetap, dan pajak.</p></div><div class="card"><h3>Per kategori</h3>${Object.keys(cat).length?Object.entries(cat).map(([k,v])=>`<p style="margin-bottom:0">${CAT[k].n} · ${rp(v)}</p><div class="bar"><i style="width:${v/mx*100}%;background:${CAT[k].c}"></i></div>`).join(''):'<p class="mut">Belum ada data.</p>'}</div></div>`}
+function sheetHtml(){const sh=S.sheet,L=S.layout;
+ if(sh.t==='svc'){const s=L.svc[sh.k],c=CAT[s.cat],w=walk(s),ok=s.price&&fits(s);
+  return `<div class="grab"></div><div class="row"><span class="ico" style="background:${c.c}">${ico(s.ic)}</span><div><h3>${esc(s.name)}</h3><span class="pill" style="color:${c.c}">${c.n}</span><span class="pill">${ENT[s.cat]}</span></div></div><p>${s.desc}</p><div class="kv"><dt>Jarak dari Anda</dt><dd>${w.m} m · ${w.min} mnt</dd>${s.price?`<dt>Harga contoh</dt><dd>${rp(s.price)}</dd><dt>Waktu dibutuhkan</dt><dd>${s.need} mnt</dd>`:''}</div>${s.price?`<p class="mut">Pesan dari aplikasi, bayar digital, lalu ambil dengan scan QR tanpa antre di kasir.</p><button class="go" data-act="topay" data-k="${s.key}" ${ok?'':'disabled'}>${ok?'Pesan dan bayar':'Waktu tidak cukup'}</button>`:''}<button class="go alt" data-act="close">Tutup dan lihat rute</button>`}
+ if(sh.t==='pay'){const s=L.svc[sh.k];return `<div class="grab"></div><h3>Pembayaran</h3><div class="kv"><dt>${esc(s.name)}</dt><dd>${rp(s.price)}</dd><dt>Lokasi ambil</dt><dd>${esc(A[S.ap].n)}</dd></div><div class="chips">${['QRIS','Dompet digital','Kartu'].map(m=>`<button data-act="method" data-m="${m}" aria-pressed="${S.pay===m}">${m}</button>`).join('')}</div><button class="go" data-act="paynow" data-k="${s.key}">Bayar ${rp(s.price)} (simulasi)</button><button class="go alt" data-act="close">Batal</button><p class="mut">Tidak ada pembayaran sungguhan. Versi nyata memakai kanal pembayaran resmi.</p>`}
+ const o=S.orders.find(x=>x.id===sh.id);return `<div class="grab"></div><h3>${esc(o.name)}</h3><span class="pill ${o.st===1?'good':''}">${['Dipesan, merchant menyiapkan','Siap diambil','Selesai'][o.st]}</span><div style="background:#fff;border-radius:14px;padding:8px;width:190px;margin:12px auto">${qr(o.code)}</div><p style="text-align:center"><b>${o.code}</b></p><p class="mut" style="text-align:center">Tunjukkan QR ini saat mengambil. Merchant memindai sebagai bukti pembelian.</p>${o.st===1?`<button class="go" data-act="mscan" data-id="${o.id}">Demo: merchant memindai QR</button>`:''}<button class="go alt" data-act="close">Tutup</button>`}
+const TABS=[['trip','Perjalanan','M3 11l18-8-8 18-2-8z'],['map','Peta','M9 4l6 2 5-2v14l-5 2-6-2-5 2V6zM9 4v14M15 6v14'],['ord','Pesanan','M6 4h12l1 16H5zM9 8a3 3 0 0 0 6 0'],['dash','Dashboard','M4 20V10M10 20V4M16 20v-8M22 20H2']];
+function toast(t){const b=$('toast');b.innerHTML='';const d=document.createElement('div');d.textContent=t;b.appendChild(d);clearTimeout(toast.t);toast.t=setTimeout(()=>d.remove(),5200)}
+function render(){const sc=$('scroll'),top=sc.scrollTop;$('screen').innerHTML=S.step==='onb'?onb():{trip,map:mapTab,ord:ordersTab,dash}[S.tab]();
+ const tb=$('tabs');tb.hidden=S.step==='onb';if(!tb.hidden)tb.innerHTML=TABS.map(([k,n,d])=>`<button data-act="tab" data-t="${k}" aria-current="${S.tab===k}"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${n}</button>`).join('');
+ sc.scrollTop=S.step==='onb'?0:top;tick(true)}
+function showSheet(s){S.sheet=s;const e=$('sheet');if(!s){e.hidden=true;e.innerHTML='';return}e.hidden=false;e.innerHTML='<div role="dialog" aria-modal="true">'+sheetHtml()+'</div>'}
+function fireReminders(){if(S.step!=='app'||!S.checked)return;const m=toSTD();let last=null;REM.forEach(([t,x])=>{if(m<=t&&!S.fired[t]){S.fired[t]=1;last=[t,x]}});
+ if(last){toast(last[1].replace('{g}',S.layout.gate).replace('{t}',S.layout.term));if(S.tab==='trip'&&!S.sheet)render()}}
+function tick(force){if(S.step!=='app')return;const m=toSTD(),cd=$('cd');
+ if(cd){const s=Math.max(0,Math.floor((S.stdAt-30*6e4-now())/1e3)),h=Math.floor(s/3600);cd.textContent=s<=0?'Boarding':pad(h)+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60)}
+ const cam=$('cam');if(cam&&!force)cam.innerHTML=camSvg();
+ if(m<=30&&!S.called&&S.checked){S.called=true;toast('CALL BOARDING '+S.fl+'. Menuju '+S.layout.gate);if(S.tab==='trip'&&!S.sheet)render()}
+ let ch=false;S.orders.forEach(o=>{const a=(now()-o.t)/1e3;if(o.st===0&&a>8){o.st=1;ch=true;toast('Pesanan siap diambil: '+o.name)}});
+ if(ch&&!S.sheet&&(S.tab==='ord'||S.tab==='dash'))render();fireReminders()}
+function placeOrder(k,method){const s=S.layout.svc[k],id='LL'+(S.orders.length+101),o={id,key:k,name:s.name,cat:s.cat,price:s.price,ap:S.ap,st:0,t:now(),code:'LL-'+A[S.ap].i+'-'+id+'-'+method.slice(0,2).toUpperCase()};S.orders.push(o);return o}
+function reset(){S.fired={};S.called=false;REM.forEach(([t])=>{if(toSTD()<=t)S.fired[t]=1})}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,d=el.dataset;
+ if(a==='start'){const fl=$('fl').value.trim(),std=$('std').value;if(!fl||!std){$('err').textContent='Isi nomor penerbangan dan jam STD.';return}
+  S.fl=fl.toUpperCase();S.std=std;const[h,mm]=std.split(':').map(Number),t=new Date();t.setHours(h,mm,0,0);if(t.getTime()<Date.now())t.setDate(t.getDate()+1);S.stdAt=t.getTime();S.offset=0;S.step='app';S.tab='trip';S.checked=false;S.sel=null;S.here='masuk';S.orders=[];build();reset();render();return}
+ if(a==='scanap'){const i=Math.floor(Math.random()*A.length);S.ap=i;$('ap').value=i;$('termbox').hidden=i!==0;toast('Terdeteksi: '+A[i].n+' (simulasi pindai QR)');return}
+ if(a==='tab'){S.tab=d.t;render();return}
+ if(a==='checked'){S.checked=true;S.here='checkin';reset();toast('Check-in selesai. Gate: '+S.layout.gate+', parkir pesawat '+S.layout.stand);render();return}
+ if(a==='show'){S.tab='map';S.sel=d.k;showSheet({t:'svc',k:d.k});render();showSheet({t:'svc',k:d.k});return}
+ if(a==='sel'){S.sel=d.k;if(S.tab!=='map'){S.tab='map';render()}else render();showSheet({t:'svc',k:d.k});return}
+ if(a==='cat'){S.cat=d.c;render();return}
+ if(a==='close'){showSheet(null);render();return}
+ if(a==='topay'){showSheet({t:'pay',k:d.k});return}
+ if(a==='method'){S.pay=d.m;showSheet({t:'pay',k:S.sheet.k});return}
+ if(a==='paynow'){const o=placeOrder(d.k,S.pay);toast('Pembayaran berhasil (simulasi). Pesanan '+o.id);showSheet({t:'ord',id:o.id});S.tab='ord';render();showSheet({t:'ord',id:o.id});return}
+ if(a==='order'){showSheet({t:'ord',id:d.id});return}
+ if(a==='mscan'){const o=S.orders.find(x=>x.id===d.id);o.st=2;toast('QR dipindai merchant. Pesanan selesai, tanpa antre kasir.');showSheet({t:'ord',id:o.id});render();showSheet({t:'ord',id:o.id});return}
+ if(a==='scanpos'){const ks=Object.keys(S.layout.svc),k=ks[Math.floor(Math.random()*ks.length)];S.here=k;S.sel=null;toast('Posisi Anda diperbarui ke dekat '+S.layout.svc[k].name+' (simulasi pindai QR)');render();return}
+ if(a==='fwd'){S.offset+=Number(d.m)*6e4;fireReminders();render();return}
+ if(a==='call'){S.offset=Math.max(S.offset,S.stdAt-29*6e4-Date.now());tick();render();return}
+ if(a==='gatechg'){S.shift++;const old=S.layout.gate;build();toast('Perubahan gate: '+old+' menjadi '+S.layout.gate+', parkir '+S.layout.stand);render();return}
+ if(a==='rst'){S.offset=0;reset();render()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='ap'){S.ap=+t.value;$('termbox').hidden=S.ap!==0}if(t.id==='al')S.al=+t.value;if(t.id==='term')S.term=+t.value});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('svg g[data-act]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+$('scroll').addEventListener('scroll',()=>{const h=$('hero');if(h)h.querySelectorAll('.ly').forEach(l=>l.style.transform='translateY('+($('scroll').scrollTop*(+l.dataset.s))+'px)')});
+(function init(){const d=new Date(Date.now()+5*36e5);S.std=pad(d.getHours())+':'+pad(d.getMinutes());build();render();setInterval(()=>tick(),1000)})();
+
+</script>
+</body></html>
